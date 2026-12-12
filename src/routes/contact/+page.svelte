@@ -1,4 +1,5 @@
 <script lang="ts">
+	import MemberJoin from "#lib/components/MemberJoin.svelte";
 	const contactMethods = [
 		{
 			label: 'メール',
@@ -29,11 +30,7 @@
 		</section>
 
 		<div class="contact-grid">
-			<section class="join-card" aria-labelledby="join-title">
-				<h2 id="join-title">メンバー参加</h2>
-				<p>Re:Schoolの活動に参加したい方は、メンバー参加フォームからご連絡ください。</p>
-				<a class="join-button" href="https://docs.google.com/forms/d/e/1FAIpQLSdS51BwTEYJDi4EUdhmLNZKPeVq8JD5iTY66U5q22xlTjDoQg/viewform">メンバー参加フォーム</a>
-			</section>
+			<MemberJoin />
 
 			<section class="contact-card" aria-labelledby="contact-title">
 				<h2 id="contact-title">各種お問い合わせ</h2>
@@ -81,7 +78,6 @@
 		gap: 1.25rem;
 	}
 
-	.join-card,
 	.contact-card {
 		min-height: 20rem;
 		box-sizing: border-box;
@@ -91,41 +87,11 @@
 		background: var(--color-surface);
 	}
 
-	.join-card h2,
 	.contact-card h2 {
 		margin: 0 0 1rem;
 		color: var(--color-text-strong);
 		font-size: clamp(1.5rem, 3vw, 2rem);
 	}
-
-	.join-card p:not(.join-card__label) {
-		text-indent: 0;
-	}
-
-	.join-button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		margin-top: 1.25rem;
-		padding: 0.85rem 1.25rem;
-		border: 1px solid transparent;
-		border-radius: 999px;
-		background:
-			linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
-			var(--gradient-accent) border-box;
-		color: var(--color-text-strong);
-		font-weight: 700;
-		text-decoration: none;
-		transition: background 160ms ease, color 160ms ease;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.join-button:hover {
-			background: var(--gradient-accent);
-			color: var(--color-surface);
-		}
-	}
-
 	.contact-methods {
 		display: grid;
 		gap: 0.75rem;
@@ -159,14 +125,8 @@
 			grid-template-columns: 1fr;
 		}
 
-		.join-card,
 		.contact-card {
 			min-height: auto;
-		}
-
-		.join-button {
-			width: 100%;
-			box-sizing: border-box;
 		}
 	}
 </style>

@@ -5,6 +5,7 @@
     import Mirai2 from "#lib/assets/images/MiraiSchool002.png";
     import Mirai3 from "#lib/assets/images/MiraiSchool003.png";
     import Mirai4 from "#lib/assets/images/MiraiSchool004.png";
+    import MemberJoin from "#lib/components/MemberJoin.svelte";
     import Nexus2 from "#lib/assets/images/EduNexus002.jpg";
 
     const values = [
@@ -140,6 +141,9 @@
                 {/each}
             </div>
         </section>
+        <section class="about-member-join" aria-label="メンバー参加">
+            <MemberJoin />
+        </section>
     </div>
 </main>
 
@@ -273,6 +277,10 @@
         margin: 0;
         font-size: 1.05rem;
         text-indent: 0;
+    }
+
+    .about-member-join {
+        margin-top: 4.5rem;
     }
 
     @media (max-width: 700px) {

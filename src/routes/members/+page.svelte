@@ -23,7 +23,7 @@
                 <h2 id="representative-name">藤森貴大</h2>
                 <p class="member-card__name">Takahiro Fujimori</p>
                 <p>
-                    学生団体Re:School代表。神奈川県川崎市出身。早稲田大学文化構想学部2年（2026年度）。2026年には、Steenz「10代名鑑」に掲載されました。
+                    学生団体Re:School代表。神奈川県川崎市出身。早稲田大学文化構想学部2年（2026年度）。<br>2026年にはSteenz「10代名鑑」に掲載。
                 </p>
             </div>
         </section>
