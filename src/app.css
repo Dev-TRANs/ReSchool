@@ -1,0 +1,40 @@
+@import-normalize;
+
+body{
+    margin: 0;
+    		overscroll-behavior: none;
+      background-color: --var(var(--color-page-background));
+}
+
+:root {
+	color-scheme: light;
+	font-family: 'Zen Kaku Gothic New', sans-serif;
+	--color-text: #40382f;
+	--color-text-strong: #2b2620;
+	--color-text-muted: #4a4238;
+	--color-surface: #fffdf8;
+	--color-surface-glass: color-mix(in srgb, var(--color-surface) 82%, transparent);
+	--color-page-background: var(--color-surface);
+	--color-image-fallback: #e9e5da;
+	--color-image-overlay: rgb(255 253 248 / 0.5);
+	--color-panel-shadow: rgb(60 50 30 / 0.12);
+	--color-accent-green: #72c982;
+	--color-accent-teal: #43b9a3;
+	--color-accent-blue: #4d8fe8;
+	--gradient-accent: linear-gradient(135deg, var(--color-accent-green) 0%, var(--color-accent-teal) 48%, var(--color-accent-blue) 100%);
+	--gradient-accent-soft: linear-gradient(100deg, color-mix(in srgb, var(--color-accent-green) 40%, transparent), color-mix(in srgb, var(--color-accent-blue) 34%, transparent));
+}
+
+main {
+	background: var(--color-surface);
+		color: var(--color-text);
+    min-height: 100svh;
+    padding: 7.5rem 1.25rem 7rem;
+    box-sizing: border-box;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-indent: 1em;
+}
