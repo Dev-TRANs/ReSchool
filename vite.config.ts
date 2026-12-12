@@ -1,6 +1,6 @@
 import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
 import { enhancedImages } from '@sveltejs/enhanced-img';
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
@@ -16,8 +16,6 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-
-			// Generate static HTML and assets for Cloudflare Pages.
 			adapter: adapter()
 		})
 	],
