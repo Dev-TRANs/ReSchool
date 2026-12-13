@@ -1,7 +1,7 @@
 <section class="join-card" aria-labelledby="join-title">
 	<h2 id="join-title">メンバー参加</h2>
 	<p>Re:Schoolの活動に参加したい方は、メンバー参加フォームからご連絡ください。</p>
-	<a class="join-button" href="https://docs.google.com/forms/d/e/1FAIpQLSdS51BwTEYJDi4EUdhmLNZKPeVq8JD5iTY66U5q22xlTjDoQg/viewform">メンバー参加フォーム</a>
+	<a class="join-button" href="https://forms.gle/ig2vxNnMorG2fHYK7">メンバー参加フォーム</a>
 </section>
 
 <style lang="postcss">
