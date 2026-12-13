@@ -1,12 +1,17 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import { startAboutGalleryAnimation } from "#lib/animations/aboutGallery.ts";
-    import Mirai1 from "#lib/assets/images/MiraiSchool001.jpg";
-    import Mirai2 from "#lib/assets/images/MiraiSchool002.png";
-    import Mirai3 from "#lib/assets/images/MiraiSchool003.png";
-    import Mirai4 from "#lib/assets/images/MiraiSchool004.png";
+    import Mirai1Webp from "#lib/assets/images/MiraiSchool001.webp";
+    import Mirai1Fallback from "#lib/assets/images/MiraiSchool001.jpg";
+    import Mirai2Webp from "#lib/assets/images/MiraiSchool002.webp";
+    import Mirai2Fallback from "#lib/assets/images/MiraiSchool002.png";
+    import Mirai3Webp from "#lib/assets/images/MiraiSchool003.webp";
+    import Mirai3Fallback from "#lib/assets/images/MiraiSchool003.png";
+    import Mirai4Webp from "#lib/assets/images/MiraiSchool004.webp";
+    import Mirai4Fallback from "#lib/assets/images/MiraiSchool004.png";
     import MemberJoin from "#lib/components/MemberJoin.svelte";
-    import Nexus2 from "#lib/assets/images/EduNexus002.jpg";
+    import Nexus2Webp from "#lib/assets/images/EduNexus002.webp";
+    import Nexus2Fallback from "#lib/assets/images/EduNexus002.jpg";
 
     const values = [
         {
@@ -24,11 +29,11 @@
     ];
 
     const galleryImages = [
-        { src: Mirai1, alt: "未来の学校のプロジェクトでの集合写真" },
-        { src: Mirai2, alt: "未来の学校のプロジェクトでの集合写真" },
-        { src: Mirai3, alt: "未来の学校のプロジェクトでの集合写真" },
-        { src: Mirai4, alt: "参加者同士で話し合う様子" },
-        { src: Nexus2, alt: "教育についてのミーティングの様子" },
+        { webp: Mirai1Webp, fallback: Mirai1Fallback, alt: "未来の学校のプロジェクトでの集合写真" },
+        { webp: Mirai2Webp, fallback: Mirai2Fallback, alt: "未来の学校のプロジェクトでの集合写真" },
+        { webp: Mirai3Webp, fallback: Mirai3Fallback, alt: "未来の学校のプロジェクトでの集合写真" },
+        { webp: Mirai4Webp, fallback: Mirai4Fallback, alt: "参加者同士で話し合う様子" },
+        { webp: Nexus2Webp, fallback: Nexus2Fallback, alt: "教育についてのミーティングの様子" },
     ];
 
     onMount(() => {
@@ -84,10 +89,13 @@
                             aria-hidden={copyIndex !== 0}
                         >
                             {#each galleryImages as image}
-                                <img
-                                    src={image.src}
-                                    alt={copyIndex === 0 ? image.alt : ""}
-                                />
+                                <picture>
+                                    <source srcset={image.webp} type="image/webp" />
+                                    <img
+                                        src={image.fallback}
+                                        alt={copyIndex === 0 ? image.alt : ""}
+                                    />
+                                </picture>
                             {/each}
                         </div>
                     {/each}
@@ -207,14 +215,6 @@
         flex: 0 0 auto;
         gap: 1.25rem;
         padding-right: 1.25rem;
-    }
-
-    .about-gallery__group img {
-        width: clamp(14rem, 27vw, 22rem);
-        aspect-ratio: 4 / 3;
-        border-radius: 0.75rem;
-        background: var(--color-image-fallback);
-        object-fit: cover;
     }
 
     .about-vision,

@@ -1,13 +1,16 @@
 <script lang="ts">
-    import EduNexus1 from "#lib/assets/images/EduNexus002.jpg";
-    import VrChat from "#lib/assets/images/VrChat001.jpg";
-    import Mirai1 from "#lib/assets/images/MiraiSchool004.png";
+    import EduNexus1Webp from "#lib/assets/images/EduNexus002.webp";
+    import EduNexus1Fallback from "#lib/assets/images/EduNexus002.jpg";
+    import VrChatWebp from "#lib/assets/images/VrChat001.webp";
+    import VrChatFallback from "#lib/assets/images/VrChat001.jpg";
+    import Mirai1Webp from "#lib/assets/images/MiraiSchool004.webp";
+    import Mirai1Fallback from "#lib/assets/images/MiraiSchool004.png";
 
     const activities = [
         {
             name: "Edu Nexus",
             subtitle: "教育に関心のある学生のネットワーク",
-            image: EduNexus1,
+            image: { webp: EduNexus1Webp, fallback: EduNexus1Fallback },
             text: [
                 "教育や児童福祉に関心のある高校生・大学生が、学校や地域を越えてつながるコミュニティです。「もっと話してみたい」「何かしてみたい」という思いを持つ仲間と出会えます。",
                 "オンラインイベント「Edu Nexercise」を月に1回開催。テーマごとに経験や考えを語り合います。宿泊イベント「Pop! Step! Camp!」や、LINEグループでの交流も行っています。",
@@ -17,7 +20,7 @@
         {
             name: "キノシタ",
             subtitle: "メタバース上の学生の居場所",
-            image: VrChat,
+            image: { webp: VrChatWebp, fallback: VrChatFallback },
             text: [
                 "VRChatで開く学生向けの交流イベントです。樹の下で偶然出会った友人とゆっくり話すように、学校や住む場所を越えて、学生同士が気軽に集まれる場をつくっています。",
                 "友達や顔見知りが増え、自分にとって心地よい居場所が広がるきっかけを、学生自身の手でつくることを大切にしています。通信制高校の高校生、不登校の中学生が多く参加しています。",
@@ -27,7 +30,7 @@
         {
             name: "未来の学校デザインプロジェクト",
             subtitle: "未来の学びを考える",
-            image: Mirai1,
+            image: { webp: Mirai1Webp, fallback: Mirai1Fallback },
             text: [
                 "「こんな学校だったら通いたい」。子どもたち自身の声から、これからの学校や学びを考えるプロジェクトです。静岡の未来を拓く会と連携し、高校生・大学生が企画や運営に関わります。",
                 "2025年に静岡県で開催した「メタクラ」は、静岡の未来を拓く会と連携し、静岡市教育委員会の後援を受けました。この取り組みは2026年1月のRe:School設立以前から続いています。2026年10月には、小学生向けの「キミの学校をつくろう！」を静岡の未来を拓く会と共同運営し、街の発見や模造紙への表現、発表を通して子どもの声を学校や地域に届けました。",
@@ -66,10 +69,13 @@
                 <article class="activity-card" class:has-image={Boolean(activity.image)} class:reverse={index % 2 === 1}>
                     {#if activity.image}
                     <div class="activity-card__image">
-                        <img
-                            src={activity.image}
-                            alt={activity.name + "の活動の様子"}
-                        />
+                        <picture>
+                            <source srcset={activity.image.webp} type="image/webp" />
+                            <img
+                                src={activity.image.fallback}
+                                alt={activity.name + "の活動の様子"}
+                            />
+                        </picture>
                     </div>
                     {/if}
                     <div class="activity-card__body">
@@ -146,12 +152,17 @@
         overflow: hidden;
         border-radius: 1rem;
         background: var(--color-image-fallback);
-    }
-    .activity-card__image img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
+
+        picture {
+            display: block;
+            width: 100%;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
     }
     .activity-card__body {
         padding: 0.5rem 0;

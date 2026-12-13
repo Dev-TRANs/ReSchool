@@ -1,6 +1,7 @@
 <script lang="ts">
     import "../app.css";
-    import favicon from "#lib/assets/logo.png";
+    import faviconWebp from "#lib/assets/logo.webp";
+    import faviconFallback from "#lib/assets/logo.png";
     import Nav from "#lib/components/Nav.svelte";
     import Header from "#lib/components/Header.svelte";
     import type { LayoutProps } from "./$types";
@@ -17,8 +18,9 @@
 </script>
 
 <svelte:head>
-    <link rel="icon" type="image/png" href={favicon} />
-    <link rel="shortcut icon" type="image/png" href={favicon} />
+    <link rel="icon" type="image/webp" href={faviconWebp} />
+    <link rel="icon" type="image/png" href={faviconFallback} />
+    <link rel="shortcut icon" type="image/png" href={faviconFallback} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
         rel="preconnect"
@@ -28,6 +30,10 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap"
         rel="stylesheet"
+        media="print"
+        onload={(event) => {
+            (event.currentTarget as HTMLLinkElement).media = "all";
+        }}
     />
 </svelte:head>
 

@@ -1,5 +1,6 @@
 <script lang="ts">
-    import portrait from "#lib/assets/images/reader.jpg";
+    import portraitWebp from "#lib/assets/images/reader.webp";
+    import portraitFallback from "#lib/assets/images/reader.jpg";
 </script>
 
 <svelte:head>
@@ -16,7 +17,10 @@
         <hr />
         <section class="member-card" aria-labelledby="representative-name">
             <div class="member-card__portrait">
-                <img src={portrait} alt="藤森貴大の活動イメージ" />
+                <picture>
+                    <source srcset={portraitWebp} type="image/webp" />
+                    <img src={portraitFallback} alt="藤森貴大の活動イメージ" />
+                </picture>
             </div>
             <div class="member-card__body">
                 <p class="member-card__role">代表</p>
@@ -67,13 +71,6 @@
         border-radius: 1rem;
         background: var(--color-image-fallback);
     }
-    .member-card__portrait img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        min-height: 22rem;
-        object-fit: cover;
-    }
     .member-card__body {
         padding: 1.5rem;
         border: 1px solid var(--color-accent-teal);
@@ -116,8 +113,7 @@
             grid-template-columns: 1fr;
             gap: 1.25rem;
         }
-        .member-card__portrait,
-        .member-card__portrait img {
+        .member-card__portrait {
             min-height: 18rem;
         }
         .member-card__body {

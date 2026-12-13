@@ -1,10 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import eduNexus from '#lib/assets/images/EduNexus002.jpg';
-	import workshop from '#lib/assets/images/MiraiSchool001.jpg';
-	import discussion from '#lib/assets/images/MiraiSchool004.png';
+	import eduNexusWebp from '#lib/assets/images/EduNexus002.webp';
+	import eduNexusFallback from '#lib/assets/images/EduNexus002.jpg';
+	import workshopWebp from '#lib/assets/images/MiraiSchool001.webp';
+	import workshopFallback from '#lib/assets/images/MiraiSchool001.jpg';
+	import discussionWebp from '#lib/assets/images/MiraiSchool004.webp';
+	import discussionFallback from '#lib/assets/images/MiraiSchool004.png';
 
-	const slides = [eduNexus, workshop, discussion];
+	const slides = [
+		{ webp: eduNexusWebp, fallback: eduNexusFallback },
+		{ webp: workshopWebp, fallback: workshopFallback },
+		{ webp: discussionWebp, fallback: discussionFallback }
+	];
 	const slideInterval = 4000;
 	let activeSlide = $state(0);
 
@@ -32,11 +39,12 @@
 <main>
 	<div class="background-slideshow" aria-hidden="true">
 		{#each slides as image, index}
-			<div
-				class="slide"
-				class:active={index === activeSlide}
-				style={`background-image: url("${image}")`}
-			></div>
+			<div class="slide" class:active={index === activeSlide}>
+				<picture>
+					<source srcset={image.webp} type="image/webp" />
+					<img src={image.fallback} alt="" />
+				</picture>
+			</div>
 		{/each}
 		<div class="background-tint"></div>
 	</div>
@@ -78,10 +86,20 @@
 	}
 
 	.slide {
-		background-position: center;
-		background-size: cover;
 		opacity: 0;
 		transition: opacity 1.2s ease;
+	}
+
+	.slide :global(enhanced-img),
+	.slide :global(picture),
+	.slide :global(img) {
+		width: 100%;
+		height: 100%;
+	}
+
+	.slide :global(img) {
+		display: block;
+		object-fit: cover;
 	}
 
 	.slide.active {

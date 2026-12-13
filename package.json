@@ -10,13 +10,8 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "preview": "bun run build && wrangler dev",
-    "prepare": "svelte-kit sync || echo ''",
-    "check": "wrangler types --check && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "gen": "wrangler types",
-    "deploy": "bun run build && wrangler deploy",
-    "cf-typegen": "wrangler types"
+    "preview": "vite build && vite preview",
+    "prepare": "svelte-kit sync || echo ''"
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^8.0.2",
@@ -33,10 +28,12 @@
     "postcss": "^8.5.34",
     "postcss-nesting": "^14.0.3",
     "postcss-normalize": "^13.0.1",
+    "sharp": "^0.35.6",
     "svelte": "^5.57.3",
     "svelte-check": "^4.7.8",
     "typescript": "^6.0.3",
     "vite": "^8.3.8",
+    "vite-imagetools": "^12.0.2",
     "wrangler": "^4.173.1"
   },
   "dependencies": {

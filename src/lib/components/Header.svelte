@@ -1,10 +1,14 @@
 <script>
-    import Logo from '#lib/assets/logo.png'
+    import LogoWebp from '#lib/assets/logo.webp'
+    import LogoFallback from '#lib/assets/logo.png'
 </script>
 
 <a href="/" class="header-link">
     <div class="header">
-        <img src={Logo} alt="Logo" />
+        <picture>
+            <source srcset={LogoWebp} type="image/webp" />
+            <img src={LogoFallback} alt="Re:School" />
+        </picture>
         <p>Re:School</p>
     </div>
 </a>
