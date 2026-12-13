@@ -34,6 +34,11 @@
 		name="description"
 		content="Re:Schoolは、これからの教育や学びについて仲間と対話し、実践する教育系学生団体です。"
 	/>
+	<meta property="og:title" content="Re:School｜学びを対話し、選び、つくる" />
+	<meta
+		property="og:description"
+		content="Re:Schoolは、これからの教育や学びについて仲間と対話し、実践する教育系学生団体です。"
+	/>
 </svelte:head>
 
 <main>

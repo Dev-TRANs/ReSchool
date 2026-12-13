@@ -60,6 +60,11 @@
 
 <svelte:head>
     <title>Re:Schoolとは｜Re:School</title>
+    <meta property="og:title" content="Re:Schoolとは｜Re:School" />
+    <meta
+        property="og:description"
+        content="Re:Schoolは、教育のあり方を問い、新たな学びの可能性を探究する学生団体です。"
+    />
     <meta
         name="description"
         content="Re:Schoolは、教育のあり方を問い、新たな学びの可能性を探究する学生団体です。"

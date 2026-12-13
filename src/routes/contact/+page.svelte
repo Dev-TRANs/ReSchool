@@ -17,6 +17,8 @@
 <svelte:head>
 	<title>お問い合わせ｜Re:School</title>
 	<meta name="description" content="Re:Schoolへのお問い合わせ、メンバー参加、Instagram・メールでの連絡先をご案内します。" />
+	<meta property="og:title" content="お問い合わせ｜Re:School" />
+	<meta property="og:description" content="Re:Schoolへのお問い合わせ、メンバー参加、Instagram・メールでの連絡先をご案内します。" />
 </svelte:head>
 
 <main>

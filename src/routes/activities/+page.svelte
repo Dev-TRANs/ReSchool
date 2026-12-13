@@ -55,6 +55,11 @@
         name="description"
         content="Edu Nexus、キノシタ、未来の学校デザイン、フリースクール立ち上げなど、Re:Schoolの活動内容を紹介します。"
     />
+    <meta property="og:title" content="活動内容｜Re:School" />
+    <meta
+        property="og:description"
+        content="Edu Nexus、キノシタ、未来の学校デザイン、フリースクール立ち上げなど、Re:Schoolの活動内容を紹介します。"
+    />
 </svelte:head>
 
 <main>

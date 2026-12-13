@@ -9,6 +9,11 @@
         name="description"
         content="Re:School代表、藤森貴大の紹介と代表メッセージです。"
     />
+    <meta property="og:title" content="メンバー｜Re:School" />
+    <meta
+        property="og:description"
+        content="Re:School代表、藤森貴大の紹介と代表メッセージです。"
+    />
 </svelte:head>
 
 <main>

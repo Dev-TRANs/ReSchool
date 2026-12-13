@@ -7,6 +7,9 @@
     import type { LayoutProps } from "./$types";
     import { page } from "$app/state";
 
+    const siteOrigin = "https://reschool.stki.org";
+    const canonicalUrl = $derived(`${siteOrigin}${page.url.pathname}`);
+    const ogImageUrl = `${siteOrigin}/ogp.png`;
     const isHome = $derived(page.url.pathname === "/");
 
     $effect(() => {
@@ -18,6 +21,19 @@
 </script>
 
 <svelte:head>
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content="Re:School" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Re:Schoolの紹介画像" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/webp" href={faviconWebp} />
     <link rel="icon" type="image/png" href={faviconFallback} />
     <link rel="shortcut icon" type="image/png" href={faviconFallback} />
