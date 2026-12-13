@@ -222,6 +222,19 @@
         padding-right: 1.25rem;
     }
 
+    .about-gallery__group picture {
+        display: block;
+        flex: 0 0 auto;
+        height: 18rem;
+    }
+
+    .about-gallery__group img {
+        display: block;
+        width: auto;
+        height: 100%;
+        border-radius: 0.75rem;
+    }
+
     .about-vision,
     .about-mission {
         margin-top: 3.5rem;
