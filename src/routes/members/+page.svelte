@@ -76,6 +76,17 @@
         border-radius: 1rem;
         background: var(--color-image-fallback);
     }
+    .member-card__portrait picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    .member-card__portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
     .member-card__body {
         padding: 1.5rem;
         border: 1px solid var(--color-accent-teal);
@@ -119,7 +130,7 @@
             gap: 1.25rem;
         }
         .member-card__portrait {
-            min-height: 18rem;
+            height: 22rem;
         }
         .member-card__body {
             padding: 1.25rem;
