@@ -1,7 +1,7 @@
 <script lang="ts">
     import "../app.css";
-    import faviconWebp from "#lib/assets/logo.webp";
-    import faviconFallback from "#lib/assets/logo.png";
+    import faviconWebp from "#lib/assets/logo_bg.webp";
+    import faviconFallback from "#lib/assets/logo_bg.png";
     import Nav from "#lib/components/Nav.svelte";
     import Header from "#lib/components/Header.svelte";
     import type { LayoutProps } from "./$types";
