@@ -9,7 +9,7 @@
 
     const siteOrigin = "https://reschool.stki.org";
     const canonicalUrl = $derived(`${siteOrigin}${page.url.pathname}`);
-    const ogImageUrl = `${siteOrigin}/ogp.png`;
+    const ogImageUrl = `${siteOrigin}/ogp.png?20261214`;
     const isHome = $derived(page.url.pathname === "/");
 
     $effect(() => {
